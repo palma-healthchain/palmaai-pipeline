@@ -11,7 +11,7 @@
 
 PalmaAI is the intelligence layer that bridges existing health data infrastructure to the Palma HealthChain credential schema. It reads FHIR R4 clinical data from any source, normalizes it using confidence-tiered AI agents, maps it to the canonical Palma credential schema, and delivers signed W3C Verifiable Credentials to the Patient Wallet.
 
-**What it is not:** a general-purpose FHIR integration platform. Every major cloud provider (AWS HealthLake, Google Cloud Healthcare API, Microsoft Azure Health Data Services) moves health data between institutions. PalmaAI does something none of them do — it converts institutional health records into patient-held cryptographic credentials, with selective disclosure, patient sovereignty, and a full ISO 42001 audit trail.
+**What it is not:** a general-purpose FHIR integration platform. Every major cloud provider (AWS HealthLake, Google Cloud Healthcare API, Microsoft Azure Health Data Services) moves health data between institutions. PalmaAI does something none of them do — it converts institutional health records into patient-held cryptographic credentials, with selective disclosure, patient sovereignty, and an audit trail designed for ISO 42001 alignment.
 
 ---
 
@@ -83,7 +83,7 @@ PalmaAI works with every institution at whatever level of digital maturity they 
 Direct API connection to any FHIR R4 endpoint. Automated, continuous, real-time. For Nphies-connected Saudi hospitals and FHIR-mature international institutions.
 
 **Channel 2 — Nphies gateway integration**
-Extracts from the Nphies Taameen data stream (~90% Saudi hospital coverage). Reaches institutions whose clinical FHIR API is not yet mature but whose claims data already flows through Nphies.
+Designed to extract from the NPHIES Taameen data stream (~90% Saudi hospital coverage), subject to NPHIES access approval. Would reach institutions whose clinical FHIR API is not yet mature but whose claims data already flows through NPHIES. No NPHIES connection exists at this stage.
 
 **Channel 3 — Structured upload**
 Web interface for FHIR Bundle upload or structured form entry. For international clinics issuing Hajj pre-departure credentials. No API required. Works with any licensed clinician in any country with an internet connection.
@@ -124,7 +124,6 @@ Full schema specification: [palma-healthchain/healthchain-core/PHC-credential-sc
 palmaai-pipeline/
   docs/
     architecture.md          ← Full agent architecture specification
-    business-case.md         ← Market analysis and competitive positioning
     api-contracts.md         ← API surface with HealthChain Core and Patient Wallet
     audit-log-schema.md      ← ISO 42001 audit log field specification
     channel-specs/
@@ -157,8 +156,6 @@ palmaai-pipeline/
 
 PalmaAI is not a general healthcare data integration platform. It does not compete with AWS HealthLake, Redox, or Google Cloud Healthcare API for the EHR-to-analytics or EHR-to-EHR market. It is the only open-source pipeline specifically designed to convert FHIR clinical data into patient-held W3C Verifiable Credentials with selective disclosure and blockchain anchoring.
 
-The long-term opportunity: once PalmaAI has processed production credentials with documented accuracy rates, it becomes licensable as a FHIR-to-credential normalization engine for any organization building on W3C VC infrastructure — regardless of whether they use HealthChain Core for anchoring. The audit trail built from day one is the moat that no competitor can replicate retroactively.
-
 ---
 
 ## Current status
@@ -172,7 +169,7 @@ This repository contains the architecture specification and interface definition
 - ✅ Priority 4: Fuji testnet deployment (7/7 demo criteria passed)
 - ✅ Priority 5: PalmaAI architecture specification (this repository)
 - ⬜ Priority 6: Compliance documentation scaffold
-- ⬜ Priority 7: Grant-readiness materials (SIGP)
+- ⬜ Priority 7: Public documentation and community review
 
 ---
 
